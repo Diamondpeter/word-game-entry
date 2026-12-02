@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordforge — chain-smith word game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WORDFORGE</h1>
+    <p class="tagline">Forge words. Chain them. Melt the board.</p>
+  </header>
+
+  <!-- Start / how-to-play screen -->
+  <section id="start-screen" class="screen">
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Forge a word</b> — click letters in an unbroken adjacent path
+          (up, down, sideways or diagonal, no letter twice), or type the word
+          on your keyboard and press <b>Enter</b>. Words need at least
+          3 letters and must be real words.</li>
+        <li><b>The chain rule</b> — every word you forge must begin with the
+          <b>last letter</b> of the word before it. Forge <b>CAT</b>, then
+          your next word must start with <b>T</b>: TRY, TOP, TIDE.</li>
+        <li><b>The forge</b> — forged letters melt away and fresh letters
+          drop in from above. Score is word length squared, times your
+          chain multiplier. A long chain is worth far more than the same
+          words apart.</li>
+        <li><b>The rounds</b> — reach the target score before the 90-second
+          timer runs out. Three rounds, rising targets: 150, 300, 500.</li>
+      </ol>
+      <p class="controls-line">
+        <b>Controls:</b> mouse or touch to pick letters &middot; keyboard to
+        type &middot; <b>Enter</b> forge &middot; <b>Backspace</b> undo a
+        letter &middot; <b>Esc</b> clear the pick
+      </p>
+      <button id="start-btn" class="big-btn">Start forging</button>
+      <p class="best-line" id="best-line"></p>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game-screen" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Round</span><span id="hud-round">1 / 3</span></div>
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">Target</span><span id="hud-target">150</span></div>
+      <div class="hud-box"><span class="hud-label">Chain</span><span id="hud-chain">×1</span></div>
+      <div class="hud-box timer"><span class="hud-label">Time</span><span id="hud-time">90</span></div>
+    </div>
+    <div id="chain-banner">First word is free — any word starts your chain.</div>
+    <div id="board" role="grid" aria-label="letter board"></div>
+    <div id="word-tray">
+      <span id="picked-word" class="picked-word"></span>
+      <span id="picked-info" class="picked-info"></span>
+    </div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button id="forge-btn" class="action-btn primary">Forge word</button>
+      <button id="clear-btn" class="action-btn">Clear</button>
+      <button id="shuffle-btn" class="action-btn">Shuffle (−10)</button>
+      <button id="hint-btn" class="action-btn">Hint (−15)</button>
+    </div>
+    <div id="words-log" class="words-log"></div>
+  </section>
+
+  <!-- Round end / game over screen -->
+  <section id="end-screen" class="screen hidden">
+    <div class="panel">
+      <h2 id="end-title">Round complete</h2>
+      <p id="end-text"></p>
+      <div class="stats">
+        <div><span class="stat-num" id="stat-score">0</span><span class="stat-label">Final score</span></div>
+        <div><span class="stat-num" id="stat-words">0</span><span class="stat-label">Words forged</span></div>
+        <div><span class="stat-num" id="stat-chain">0</span><span class="stat-label">Best chain</span></div>
+        <div><span class="stat-num" id="stat-longest">—</span><span class="stat-label">Longest word</span></div>
+      </div>
+      <button id="next-btn" class="big-btn">Next round</button>
+      <button id="again-btn" class="big-btn hidden">Play again</button>
+    </div>
+  </section>
+</div>
+<script src="src/words.js"></script>
+<script src="src/board.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
